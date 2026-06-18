@@ -1,0 +1,431 @@
+Q1. Implement a complete LinkedList class with: append, prepend, delete_by_value, search, and print_list methods. Test each method.
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    # Add node at the end
+    def append(self, data):
+        new_node = Node(data)
+
+        if not self.head:
+            self.head = new_node
+            return
+
+        current = self.head
+        while current.next:
+            current = current.next
+
+        current.next = new_node
+
+    # Add node at the beginning
+    def prepend(self, data):
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+
+    # Delete first occurrence of a value
+    def delete_by_value(self, value):
+        if not self.head:
+            return False
+
+        # Delete head node
+        if self.head.data == value:
+            self.head = self.head.next
+            return True
+
+        current = self.head
+
+        while current.next:
+            if current.next.data == value:
+                current.next = current.next.next
+                return True
+            current = current.next
+
+        return False
+
+    # Search for a value
+    def search(self, value):
+        current = self.head
+
+        while current:
+            if current.data == value:
+                return True
+            current = current.next
+
+        return False
+
+    # Print the list
+    def print_list(self):
+        current = self.head
+
+        while current:
+            print(current.data, end=" -> ")
+            current = current.next
+
+        print("None")
+
+# Create Linked List
+ll = LinkedList()
+
+# Test append
+ll.append(10)
+ll.append(20)
+ll.append(30)
+
+print("After append:")
+ll.print_list()
+
+# Test prepend
+ll.prepend(5)
+
+print("\nAfter prepend:")
+ll.print_list()
+
+# Test search
+print("\nSearch 20:", ll.search(20))
+print("Search 100:", ll.search(100))
+
+# Test delete_by_value
+ll.delete_by_value(20)
+
+print("\nAfter deleting 20:")
+ll.print_list()
+
+# Delete head
+ll.delete_by_value(5)
+
+print("\nAfter deleting 5:")
+ll.print_list()
+
+# Delete non-existing value
+print("\nDelete 100:", ll.delete_by_value(100))
+
+-- ------------ output --------------------------
+
+After append:
+10 -> 20 -> 30 -> None
+
+After prepend:
+5 -> 10 -> 20 -> 30 -> None
+
+Search 20: True
+Search 100: False
+
+After deleting 20:
+5 -> 10 -> 30 -> None
+
+After deleting 5:
+10 -> 30 -> None
+
+Delete 100: False
+        
+		
+Q2. Write a function to reverse a linked list iteratively. Trace through the algorithm step by step for the list 1→2→3→4.
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+def reverse_linked_list(head):
+    prev = None
+    current = head
+
+    while current:
+        next_node = current.next  # Save next node
+        current.next = prev       # Reverse pointer
+        prev = current            # Move prev forward
+        current = next_node       # Move current forward
+
+    return prev
+
+
+# Create: 1 -> 2 -> 3 -> 4
+head = Node(1)
+head.next = Node(2)
+head.next.next = Node(3)
+head.next.next.next = Node(4)
+
+head = reverse_linked_list(head)
+
+# Print reversed list
+current = head
+while current:
+    print(current.data, end=" -> ")
+    current = current.next
+print("None")
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+def reverse_linked_list(head):
+    prev = None
+    current = head
+
+    while current:
+        next_node = current.next  # Save next node
+        current.next = prev       # Reverse pointer
+        prev = current            # Move prev forward
+        current = next_node       # Move current forward
+
+    return prev
+
+
+    # Create: 1 -> 2 -> 3 -> 4
+head = Node(1)
+head.next = Node(2)
+head.next.next = Node(3)
+head.next.next.next = Node(4)
+
+head = reverse_linked_list(head)
+
+# Print reversed list
+current = head
+while current:
+    print(current.data, end=" -> ")
+    current = current.next
+print("None")
+
+output
+--------------
+4 -> 3 -> 2 -> 1 -> None
+
+
+
+
+Q3. Implement Floyd's Cycle Detection algorithm. Explain why the fast pointer moves 2 steps and the slow pointer moves 1 step.
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+def has_cycle(head):
+    slow = head
+    fast = head
+
+    while fast and fast.next:
+        slow = slow.next          # Move 1 step
+        fast = fast.next.next     # Move 2 steps
+
+        if slow == fast:
+            return True
+
+    return False
+
+head = Node(1)
+head.next = Node(2)
+head.next.next = Node(3)
+head.next.next.next = Node(4)
+
+head = has_cycle(head)
+current = head
+while current:
+    print(current.data, end=" -> ")
+    current = current.next
+print("None")
+
+
+
+
+Q4. Write a function to merge two sorted linked lists into one sorted list. What is the time and space complexity?
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+def merge_sorted_lists(l1, l2):
+    dummy = Node(0)  # Dummy node
+    tail = dummy
+
+    while l1 and l2:
+        if l1.data <= l2.data:
+            tail.next = l1
+            l1 = l1.next
+        else:
+            tail.next = l2
+            l2 = l2.next
+
+        tail = tail.next
+
+    # Attach remaining nodes
+    if l1:
+        tail.next = l1
+    else:
+        tail.next = l2
+
+    return dummy.next
+
+
+    # List 1: 1 -> 3 -> 5
+l1 = Node(1)
+l1.next = Node(3)
+l1.next.next = Node(5)
+
+# List 2: 2 -> 4 -> 6
+l2 = Node(2)
+l2.next = Node(4)
+l2.next.next = Node(6)
+
+merged = merge_sorted_lists(l1, l2)
+
+# Print merged list
+current = merged
+while current:
+    print(current.data, end=" -> ")
+    current = current.next
+print("None")
+
+#output 
+
+1 -> 2 -> 3 -> 4 -> 5 -> 6 -> None
+
+
+
+
+Q5. Given a linked list 1→2→3→4→5, write a function that removes the 2nd node from the end (node 4). Use the two-pointer technique.
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+def remove_nth_from_end(head, n):
+    dummy = Node(0)
+    dummy.next = head
+
+    fast = dummy
+    slow = dummy
+
+    # Move fast n+1 steps ahead
+    for _ in range(n + 1):
+        fast = fast.next
+
+    # Move both pointers
+    while fast:
+        fast = fast.next
+        slow = slow.next
+
+    # Delete node
+    slow.next = slow.next.next
+
+    return dummy.next
+
+def print_list(head):
+    while head:
+        print(head.data, end=" -> ")
+        head = head.next
+    print("None")
+
+
+head = Node(1)
+head.next = Node(2)
+head.next.next = Node(3)
+head.next.next.next = Node(4)
+head.next.next.next.next = Node(5)
+
+head = remove_nth_from_end(head, 2)
+
+print_list(head)
+
+#output 
+
+1 -> 2 -> 3 -> 5 -> None
+
+
+
+Q6. Compare arrays vs linked lists: When would you choose a linked list over a Python list? Give specific scenarios.
+
+Use a linked list when frequent insertions and deletions are required, 
+especially at the beginning or middle of the collection, and random access is not important. 
+
+Use a Python list when fast indexing, lower memory usage, and better overall performance are needed.
+
+
+Q7. Write a function that detects the node where a cycle begins in a linked list (not just whether a cycle exists). Explain the math behind it.
+
+class ListNode:
+    def __init__(self, val):
+        self.val = val
+        self.next = None
+
+def detectCycle(head):
+    if not head:
+        return None
+
+    slow = fast = head
+
+    # Detect cycle
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+        if slow == fast:
+            break
+    else:
+        return None  # No cycle
+
+    # Find cycle start
+    slow = head
+
+    while slow != fast:
+        slow = slow.next
+        fast = fast.next
+
+    return slow
+	
+	
+Q8. Implement a function that checks if a linked list is a palindrome using O(n) time and O(1) extra space. Hint: reverse the second half.
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def isPalindrome(head):
+    if not head or not head.next:
+        return True
+
+    # Find middle
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+    # Reverse second half
+    prev = None
+    curr = slow
+    while curr:
+        nxt = curr.next
+        curr.next = prev
+        prev = curr
+        curr = nxt
+
+    # Compare both halves
+    left = head
+    right = prev
+
+    while right:
+        if left.val != right.val:
+            return False
+        left = left.next
+        right = right.next
+
+    return True
